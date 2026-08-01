@@ -6,6 +6,7 @@ interface AuthContextValue {
   user: AuthUser | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
+  register: (fullName: string, email: string, password: string) => Promise<void>;
   logout: () => void;
 }
 
@@ -36,13 +37,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser({ accessToken: data.accessToken, userId: data.userId, fullName: data.fullName, role: data.role });
   }
 
+  async function register(fullName: string, email: string, password: string) {
+    const { data } = await api.post("/api/auth/register", { fullName, email, password });
+    localStorage.setItem("trackhub_access_token", data.accessToken);
+    localStorage.setItem("trackhub_user_id", String(data.userId));
+    localStorage.setItem("trackhub_full_name", data.fullName);
+    localStorage.setItem("trackhub_role", data.role);
+    setUser({ accessToken: data.accessToken, userId: data.userId, fullName: data.fullName, role: data.role });
+  }
+
   function logout() {
     localStorage.clear();
     setUser(null);
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
       {children}
     </AuthContext.Provider>
   );

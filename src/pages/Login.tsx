@@ -1,5 +1,5 @@
 import { FormEvent, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
@@ -63,6 +63,13 @@ export default function Login() {
         >
           {busy ? "Signing in..." : "Sign in"}
         </button>
+
+        <p className="text-xs text-muted text-center mt-4">
+          Setting up TrackHub for the first time?{" "}
+          <Link to="/register" className="text-accent hover:underline">
+            Create admin account
+          </Link>
+        </p>
       </form>
     </div>
   );

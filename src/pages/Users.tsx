@@ -210,6 +210,7 @@ function AddEmployeeModal({
             >
               <option value="EMPLOYEE">Employee</option>
               <option value="MANAGER">Manager</option>
+              <option value="HR">HR</option>
               <option value="ADMIN">Admin</option>
             </select>
           </div>
